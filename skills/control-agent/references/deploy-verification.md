@@ -2,7 +2,7 @@
 
 > **A green build proves a build ran. It does not prove your code is running.**
 
-Four independent failures produce the identical symptom — "the fix didn't work" — and the pipeline reports SUCCESS for all four. In one day, all four fired.
+Four independent failures produce the identical symptom — "the fix didn't work" — and the pipeline reports SUCCESS for all four.
 
 ---
 
@@ -14,7 +14,7 @@ The job accepted `GIT_REF`, echoed it back in the parameters, and checked out `m
 
 ```
 Parameters:  GIT_REF = feature/my-fix          ← accepted
-Log line 48: Checking out Revision 25196b0e (refs/remotes/origin/master)   ← ignored
+Log line 48: Checking out Revision a1b2c3d4 (refs/remotes/origin/master)   ← ignored
 ```
 
 **Check:** read `Checking out Revision` in the log. Every time. It is the only line that says what was actually built.
@@ -97,9 +97,9 @@ Layers that pass independently and still fail:
 - **Compiles** ≠ the artifact is deployed
 - **Deployed** ≠ the behaviour changed
 
-Real sequence on one ticket, each step revealing the next: a comment breaking a derived count query → the framework mis-guessing the count query → a null-key crash → a count/content unit mismatch. Four layers, each hidden by the one before.
+A single ticket can hide several layers, each revealed only when the one above it is removed: a comment breaking a generated query → the framework mis-generating it → a null-key crash → a count/content unit mismatch.
 
-⇒ **After a fix lands, exercise the real path.** "The code is on the pod" is necessary and not sufficient. One fix verified byte-for-byte on the pod still returned 500 — the driver-level problem had moved, not gone.
+⇒ **After a fix lands, exercise the real path.** "The code is on the server" is necessary and not sufficient — a change verified byte-for-byte in the deployed artifact can still fail, because the failure moved rather than disappeared.
 
 ---
 
@@ -125,4 +125,4 @@ git merge-base --is-ancestor origin/master HEAD && \
 
 Verify before push: `git merge-base --is-ancestor <other room's commit> HEAD`.
 
-**And after pushing, verify at the file level anyway.** Git's fast-forward check protects against overwrites; it does not protect against another room having moved HEAD in your shared directory mid-operation.
+**And after pushing, verify at the file level anyway.** The fast-forward check protects against overwrites; it does not protect against another room having moved HEAD in a shared directory mid-operation.

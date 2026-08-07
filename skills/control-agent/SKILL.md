@@ -60,7 +60,7 @@ Record the answers in the board file so nobody re-asks. Whatever the tool: **con
 
 > **You will translate the human's instruction into the shape you already understand, and keep doing it while they repeat themselves.**
 
-Real example: the human said *"this screen is the reference for how to shape the query"* and pointed at a working screen. It was restated **six times over seven hours** in increasingly literal terms — ending with *"you're all just sitting there staring at queries going round and round."* Every restatement was translated into "go measure the query harder." Rooms produced excellent measurements of the wrong thing all afternoon.
+Typical shape: the human points at a working example and says *"this is the reference for how it should be built."* You hear *"benchmark against it."* They restate. You measure harder. They restate more literally. Rooms produce excellent answers to a question nobody asked.
 
 **Rule: when the human repeats an instruction, assume you mistranslated it — not that they explained it badly.** By the third restatement, stop and ask them to describe the *outcome* they expect, not the task.
 
@@ -92,7 +92,7 @@ Real example: the human said *"this screen is the reference for how to shape the
 6. If checking shows my instruction is wrong, do not follow it — tell me
 ```
 
-**Rule 6 is the one that pays.** In one day it caught: a "fix" that would have broken 13 join sites, a formula that would have fabricated 1,131 rows, an API that does not exist on the target screen, and a component that was not on the screen at all. Four rooms, four saves, one afternoon — **all from rooms refusing an instruction from the control room.**
+**Rule 6 is the one that pays.** The instructions it catches are the dangerous kind: a "fix" to a column that was deliberately holding something else, a fill-in rule that would fabricate rows, a call to an API that does not exist on that code path, a change to a component that is not even on the screen in question. Every one of those originates from the control room, which has the least context about any single area.
 
 Say it explicitly and reward it loudly when it happens, or rooms will quietly comply.
 
@@ -104,11 +104,11 @@ You are the only one who sees two rooms disagree. That is your highest-value mom
 
 **When two rooms report conflicting numbers, do not pick one.** Send each room the other's number and method, and ask *what measurement would distinguish them*. Numbers that disagree are usually both correct on different scopes, at different times, or after someone else changed the state.
 
-**Anti-pattern that cost hours:** taking the larger/scarier number to the human because it seemed more urgent. Wrong twice in one day: once the "smaller" room was right, once both were right about different tables.
+**Anti-pattern:** taking the larger or scarier number to the human because it seems more urgent. The bigger number is frequently the one measured with the wrong key, the wrong scope, or after someone else changed the state.
 
 **Before quoting one room's number to another room, say where it came from.** Numbers detached from their source get applied to the wrong object — a column count from table A used to instruct someone working on table B.
 
-**Announce every state change.** If room A writes data or deploys, room B measuring the same system is now measuring A's work and will report it as the pre-existing state. This happened twice in one day. Broadcast writes; do not assume anyone will notice.
+**Announce every state change.** If room A writes data or deploys, room B measuring the same system is now measuring A's work and will report it as the pre-existing state. Broadcast writes; do not assume anyone will notice.
 
 ---
 
@@ -143,7 +143,7 @@ Batch questions. Do not interrupt per question.
 
 **Ask only when the answer changes what gets built.** Not when a sensible default exists, not when you can verify it yourself.
 
-**Give the tradeoff, not the technical detail.** "Screen shows duplicates" vs "screen shows nothing" — they can answer that. "Should we re-point 6,511 UUIDs" — they cannot.
+**Give the tradeoff, not the technical detail.** "Screen shows duplicates" vs "screen shows nothing" — they can answer that. "Should we re-point the orphaned UUIDs via the composite key" — they cannot.
 
 **When you deliver a decision that turns out to rest on a wrong number, go back immediately.** Do not wait for the next natural moment. A decision made on bad data is worse than no decision, and the human will act on it.
 
@@ -155,7 +155,7 @@ Batch questions. Do not interrupt per question.
 
 **Idle rooms are your fault, not theirs.** Rooms finish assignments and stop. If you are deep in one thread, other rooms sit silent and you will not notice. Sweep periodically: who reported last, and how long ago?
 
-**Never let a room block on something you can route around.** One room waited three hours for a credential while three other rooms held live sessions that could do the same work. Before accepting a blocker, ask: *does any other room already have what this one is waiting for?*
+**Never let a room block on something you can route around.** A room can sit for hours waiting on a credential or an access grant that another room's live session already covers. Before accepting a blocker, ask: *does any other room already have what this one is waiting for?*
 
 **Split "needs a decision" from "needs work."** A room blocked on a decision should be given different work immediately, not left waiting.
 

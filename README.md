@@ -36,19 +36,17 @@ skills/control-agent/
 
 ---
 
-## Where this came from
+## Why it is shaped this way
 
-One day, ten-plus parallel sessions, one ticket board, one shared database. Every rule here exists because something went wrong without it.
+Coordinating parallel agent sessions fails in a small number of repeatable ways. Each reference file in the skill exists because one of them is expensive and none of them announce themselves.
 
-The four findings that shaped it:
+**A green build proves a build ran — nothing more.** Four independent failures produce the identical "the fix didn't work" symptom, and the pipeline reports SUCCESS for all four: the job ignored the branch parameter, the version tag was reused, the image was built but never deployed, or the server never restarted. The only check that answers all of them is grepping a marker inside the artifact actually being served.
 
-**A green build proves a build ran — nothing more.** Four independent failures produce the identical "the fix didn't work" symptom, and the pipeline reports SUCCESS for all four: the job ignored the branch parameter, the version tag was reused, the image was built but never deployed, or the pod never restarted. All four fired in one day. The only check that answers all of them is grepping a marker inside the artifact the server is actually serving.
+**Evidence that fits both hypotheses proves neither.** The most expensive mistake in the set, and the easiest to make under time pressure: you find something that explains the current state and stop, without asking what the evidence would look like if the competing explanation were true. If the answer is "the same," nothing has been tested.
 
-**Evidence that fits both hypotheses proves neither.** The most expensive mistake in the set. `49 + 6,224 + 43 = 6,274` was used to prove no data had been deleted — it proved only that the current total was explainable, which is true either way. Name the competing hypothesis and ask what the evidence would look like if *it* were true.
+**Performance work starts at the screen, not the query.** Query measurements can be flawless and answer nothing, because the query was already shaped correctly and the cost sits where the database cannot see it — a request fired twice per load, a dropdown re-fetched per row, a response time with no relationship to what the screen asked for. Different screens need different fixes, and "make the query faster" is rarely one of them.
 
-**Performance work starts at the screen, not the query.** Seven hours of correct query measurements answered nothing, because most of them measured a query that was already shaped right. Opening the screen and watching the network found: the same request fired twice per load, a dropdown fired 111 times in one page open, and a screen whose response time had no relationship to what it asked for. Three screens examined this way needed three different fixes — and none of them was "make the query faster."
-
-**Rooms must be allowed to refuse the control room.** In one day, four rooms refused an instruction from control after checking it — preventing a "fix" that would have broken 13 join sites, a fill-in rule that would have fabricated 1,131 rows, a call to an API that does not exist on that screen, and a change to a component that was not on the screen at all. Every one of those instructions came from the control room. That contract is the highest-value rule in the skill.
+**Rooms must be allowed to refuse the control room.** The control room has the broadest view and the least context about any single area, so its instructions are exactly the ones that need checking: a "fix" to a column deliberately holding something else, a fill-in rule that fabricates rows, a call to an API that does not exist on that code path, a change to a component that is not on the screen at all. A room that checks and pushes back is the highest-value rule in the skill.
 
 ---
 

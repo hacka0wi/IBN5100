@@ -69,7 +69,7 @@ Then adjust:
 
 **Watch for:**
 - **Identical prompts produce identical blind spots.** If the prompt frames the task wrongly, every worker is wrong the same way.
-- **Ban the wrong frame explicitly.** Four workers asked to "understand these screens" returned four query analyses, because the previous instructions had established that frame. Adding *"do not mention query plans"* fixed it.
+- **Ban the wrong frame explicitly.** Workers asked to "understand these screens" will return query analyses if that is the frame previous instructions established. Adding *"do not mention query plans"* is what fixes it.
 - Give each worker a **narrow output contract** — merging 40 free-form reports costs more than the work saved.
 
 ---
@@ -162,4 +162,4 @@ Size to the **work**, not to a number the human named.
 - Better: **fewer rooms, each fully loaded**, plus a spare pattern ready when scope appears
 - **One owner per area.** Overlapping owners produce duplicate work and contradictory reports
 - **Concurrency has a real ceiling** — the platform's, and the shared systems you touch. Ten rooms measuring one database measure each other
-- **Before opening a room to unblock another, check whether an existing room already holds what the blocked one needs.** One room waited three hours for a credential while three others had live sessions that could do the work
+- **Before opening a room to unblock another, check whether an existing room already holds what the blocked one needs.** A room can sit for hours waiting on access that another room's live session already covers

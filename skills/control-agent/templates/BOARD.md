@@ -50,7 +50,7 @@ Green build ≠ code running — see `references/deploy-verification.md`.
 |---|---|---|---|---|
 | `<t>` | `<table>: <n> rows` | `<TICKET-id>` | `<table/statement>` | `<rooms>` |
 
-🔴 **Announce every write.** A room measuring the same system afterwards will report your change as the pre-existing state — this has happened repeatedly.
+🔴 **Announce every write.** A room measuring the same system afterwards will report your change as the pre-existing state.
 
 ---
 

@@ -45,9 +45,9 @@ Replace `<...>`. Delete what does not apply — a brief nobody finishes is worse
 
 - **Zero rows is always fast and always "matches"** — an empty scope proves nothing
 - **Confirm the scope has data before measuring.** No data → stop and report it
-- **Alternate old/new within one round** — first-run cost made one variant look 7.3× slower than it was
-- **Check for long-running sessions first** — one stuck session turned a 26s query into 5+ minutes
-- **Sort by total elapsed, not per-execution** — 4s × 111 calls outranks 60s × 1
+- **Alternate old/new within one round** — first-run cost can make whichever variant ran first look several times slower than it is
+- **Check for long-running sessions first** — one stuck session can multiply every reading you take
+- **Sort by total elapsed, not per-execution** — a few seconds × a hundred calls outranks a minute × one
 - **Read the DOM only after the request returns** — before that you get default state
 - **Count rendered rows** — paginator totals can be hardcoded, and page-change may fire no request
 - **Evidence that fits both hypotheses proves neither** — name the alternative and test against it

@@ -20,7 +20,7 @@ With N rooms a mesh has N² channels and no one holds the whole picture. The sta
 
 Rooms discover control by elimination: list sessions, remove the known room names, what remains is control. Put that instruction in the brief — do not hardcode ids that change between runs.
 
-Give every room a name that says what it owns (`C2/BILLING`, `VERIFY-2`), not a number. Names appear in every message; numbers cost a lookup each time.
+Give every room a name that says what it owns (`API/BILLING`, `VERIFY-2`), not a number. Names appear in every message; numbers cost a lookup each time.
 
 ---
 
@@ -52,11 +52,11 @@ One intent per message. A message carrying a status update, a question, and a de
 
 A room that checks control's instruction and finds it wrong must say so **before** acting.
 
-Real saves in one day, all from this intent:
-- an instruction to "fix" a column that was intentionally holding a different id type — would have broken 13 join sites and 4,285 existing rows
-- a fill-in rule that returned one constant for every row — would have overwritten 329 correct values
-- an API suggested by control that does not exist on that screen's tree implementation
-- a component control named that was not rendered on the ticket's screen at all
+The instructions this intent catches are the dangerous kind:
+- "fix" a column that is deliberately holding a different id type — breaking every join that depends on it, plus all existing rows
+- a fill-in rule that returns one constant for every row — overwriting the values that were already correct
+- an API that does not exist on that code path's implementation
+- a change to a component that is not rendered on the screen in question
 
 **Control's response to `challenge` is never "do it anyway."** It is: accept, or produce the evidence that distinguishes. Compliance is not the goal — being right is.
 
@@ -119,7 +119,7 @@ Only the third makes it an escalation.
 
 **Shape of a good ask:** the tradeoff in the human's language, not the technical detail.
 - ✅ "screen shows duplicates, or screen shows nothing — which?"
-- ❌ "should we re-point 6,511 identifiers via the code+year composite key?"
+- ❌ "should we re-point the orphaned identifiers via the code+period composite key?"
 
 **Rules:**
 - Batch. Do not interrupt per question
@@ -139,7 +139,7 @@ Include:
 - what B should do with it
 - what A already ruled out, so B does not redo it
 
-**Always attribute numbers.** An unattributed number gets applied to the wrong object — a column count from table A used to instruct someone working on table B. That happened.
+**Always attribute numbers.** An unattributed number gets applied to the wrong object — a column count from table A used to instruct someone working on table B.
 
 ---
 
@@ -148,7 +148,7 @@ Include:
 **Idle rooms are control's failure.** Rooms finish and stop; if control is deep in one thread, others go silent unnoticed for hours.
 
 - Sweep on a timer: **who reported last, and when?**
-- Before accepting a blocker, ask whether **another room already holds what this one is waiting for** — one room waited three hours for a credential while three others had live sessions that could do the work
+- Before accepting a blocker, ask whether **another room already holds what this one is waiting for** — a room can sit for hours waiting on a credential that another room's live session already covers
 - A room blocked on a *decision* gets different work immediately — never left waiting
 - **Never let a room's assignment expire silently.** If its tickets were closed by someone else, reassign
 
@@ -160,6 +160,6 @@ Spawn when work is **independent, parallel, and read-mostly** — reading four s
 
 Give it: the goal, where to start, exactly what to return, and what **not** to do. Narrow output beats broad output.
 
-**Ban the wrong frame explicitly.** Asking four rooms to understand screens without adding *"do not mention query plans or execution statistics"* gets four query analyses — because that is the shape the previous instructions established.
+**Ban the wrong frame explicitly.** Asking several rooms to understand a UI without adding *"do not mention query plans or execution statistics"* returns several query analyses — because that is the shape previous instructions established.
 
 ⚠️ **Background work is lost if the parent process exits.** For anything that must survive, use a durable session, not an in-process child.

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="268" viewBox="0 0 1200 268" role="img" aria-label="Six coordination patterns: star, swarm, pipeline, pair, tiered, custom.">
+  <defs>
+    <style>
+      .f { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+      .n { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+      .c { fill: #0f2540; stroke: #58a6ff; stroke-width: 1.5; }
+      .l { stroke: #1f6feb; stroke-width: 1.5; stroke-opacity: .6; fill: none; }
+      .t { font-size: 15px; font-weight: 700; fill: #e6edf3; }
+      .s { font-size: 11px; fill: #6e7681; }
+    </style>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#1f6feb" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="268" fill="#0d1117"/>
+
+  <!-- ── star ── -->
+  <g class="f">
+    <rect x="12" y="14" width="176" height="200" rx="12" fill="#10161f" stroke="#21262d"/>
+    <text x="100" y="42" class="t" text-anchor="middle">star</text>
+    <text x="100" y="60" class="s" text-anchor="middle">independent areas · default</text>
+    <g class="l">
+      <line x1="100" y1="140" x2="100" y2="96"/><line x1="100" y1="140" x2="100" y2="184"/>
+      <line x1="100" y1="140" x2="52" y2="140"/><line x1="100" y1="140" x2="148" y2="140"/>
+    </g>
+    <circle cx="100" cy="90" r="9" class="n"/><circle cx="100" cy="190" r="9" class="n"/>
+    <circle cx="46" cy="140" r="9" class="n"/><circle cx="154" cy="140" r="9" class="n"/>
+    <rect x="74" y="126" width="52" height="28" rx="8" class="c"/>
+  </g>
+
+  <!-- ── swarm ── -->
+  <g class="f">
+    <rect x="212" y="14" width="176" height="200" rx="12" fill="#10161f" stroke="#21262d"/>
+    <text x="300" y="42" class="t" text-anchor="middle">swarm</text>
+    <text x="300" y="60" class="s" text-anchor="middle">one known list · same job</text>
+    <rect x="274" y="82" width="52" height="26" rx="8" class="c"/>
+    <g class="l" marker-end="url(#a)">
+      <path d="M300 108 L300 122 L246 122 L246 150"/>
+      <path d="M300 108 L300 122 L282 122 L282 150"/>
+      <path d="M300 108 L300 122 L318 122 L318 150"/>
+      <path d="M300 108 L300 122 L354 122 L354 150"/>
+    </g>
+    <g class="n">
+      <rect x="234" y="156" width="24" height="34" rx="6"/><rect x="270" y="156" width="24" height="34" rx="6"/>
+      <rect x="306" y="156" width="24" height="34" rx="6"/><rect x="342" y="156" width="24" height="34" rx="6"/>
+    </g>
+  </g>
+
+  <!-- ── pipeline ── -->
+  <g class="f">
+    <rect x="412" y="14" width="176" height="200" rx="12" fill="#10161f" stroke="#21262d"/>
+    <text x="500" y="42" class="t" text-anchor="middle">pipeline</text>
+    <text x="500" y="60" class="s" text-anchor="middle">ordered stages · no barrier</text>
+    <g class="n">
+      <rect x="432" y="86" width="38" height="24" rx="6"/><rect x="482" y="86" width="38" height="24" rx="6"/><rect x="532" y="86" width="38" height="24" rx="6"/>
+      <rect x="432" y="128" width="38" height="24" rx="6"/><rect x="482" y="128" width="38" height="24" rx="6"/><rect x="532" y="128" width="38" height="24" rx="6"/>
+      <rect x="432" y="170" width="38" height="24" rx="6"/><rect x="482" y="170" width="38" height="24" rx="6"/><rect x="532" y="170" width="38" height="24" rx="6"/>
+    </g>
+    <g class="l" marker-end="url(#a)">
+      <line x1="470" y1="98" x2="480" y2="98"/><line x1="520" y1="98" x2="530" y2="98"/>
+      <line x1="470" y1="140" x2="480" y2="140"/><line x1="520" y1="140" x2="530" y2="140"/>
+      <line x1="470" y1="182" x2="480" y2="182"/><line x1="520" y1="182" x2="530" y2="182"/>
+    </g>
+    <g class="m" font-size="9" fill="#6e7681" text-anchor="middle">
+      <text x="451" y="102">find</text><text x="501" y="102">verify</text><text x="551" y="102">fix</text>
+    </g>
+  </g>
+
+  <!-- ── pair ── -->
+  <g class="f">
+    <rect x="612" y="14" width="176" height="200" rx="12" fill="#10161f" stroke="#21262d"/>
+    <text x="700" y="42" class="t" text-anchor="middle">pair</text>
+    <text x="700" y="60" class="s" text-anchor="middle">a wrong answer is expensive</text>
+    <rect x="632" y="118" width="62" height="40" rx="10" class="n"/>
+    <rect x="706" y="118" width="62" height="40" rx="10" fill="#2a1a12" stroke="#f0883e" stroke-width="1.5"/>
+    <line x1="696" y1="138" x2="704" y2="138" class="l" marker-end="url(#a)"/>
+    <g class="m" font-size="9" text-anchor="middle">
+      <text x="663" y="142" fill="#8b949e">worker</text>
+      <text x="737" y="142" fill="#f0883e">refute</text>
+    </g>
+    <text x="700" y="184" class="s" text-anchor="middle">verifier told to disprove</text>
+  </g>
+
+  <!-- ── tiered ── -->
+  <g class="f">
+    <rect x="812" y="14" width="176" height="200" rx="12" fill="#10161f" stroke="#21262d"/>
+    <text x="900" y="42" class="t" text-anchor="middle">tiered</text>
+    <text x="900" y="60" class="s" text-anchor="middle">beyond one control room</text>
+    <rect x="874" y="78" width="52" height="24" rx="8" class="c"/>
+    <g class="l">
+      <path d="M900 102 L900 112 L858 112 L858 124"/><path d="M900 102 L900 112 L942 112 L942 124"/>
+      <path d="M858 148 L858 160 L836 160 L836 172"/><path d="M858 148 L858 160 L880 160 L880 172"/>
+      <path d="M942 148 L942 160 L920 160 L920 172"/><path d="M942 148 L942 160 L964 160 L964 172"/>
+    </g>
+    <rect x="834" y="124" width="48" height="24" rx="7" fill="#132b45" stroke="#1f6feb" stroke-width="1.5"/>
+    <rect x="918" y="124" width="48" height="24" rx="7" fill="#132b45" stroke="#1f6feb" stroke-width="1.5"/>
+    <g class="n">
+      <rect x="824" y="172" width="24" height="26" rx="6"/><rect x="868" y="172" width="24" height="26" rx="6"/>
+      <rect x="908" y="172" width="24" height="26" rx="6"/><rect x="952" y="172" width="24" height="26" rx="6"/>
+    </g>
+  </g>
+
+  <!-- ── custom ── -->
+  <g class="f">
+    <rect x="1012" y="14" width="176" height="200" rx="12" fill="#10161f" stroke="#21262d"/>
+    <text x="1100" y="42" class="t" text-anchor="middle">custom</text>
+    <text x="1100" y="60" class="s" text-anchor="middle">none of them fit</text>
+    <rect x="1044" y="96" width="112" height="80" rx="12" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="1100" y="146" class="m" font-size="30" fill="#8b949e" text-anchor="middle">?</text>
+    <text x="1100" y="196" class="s" text-anchor="middle">you describe it</text>
+  </g>
+
+  <text x="600" y="246" class="f" font-size="13" fill="#6e7681" text-anchor="middle">Step 0 — the skill recommends one and says why. Patterns nest: a star room can run a swarm inside it.</text>
+</svg>

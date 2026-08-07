@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="IBN5100 — agent skills for Claude Code. A control room coordinating parallel agent sessions.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="55%" stop-color="#111823"/>
+      <stop offset="100%" stop-color="#0b1a2b"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e6edf3"/>
+      <stop offset="100%" stop-color="#9fd0ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#233043" stroke-width="1" stroke-opacity="0.5"/>
+    </pattern>
+    <style>
+      .f  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .m  { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#grid)"/>
+  <circle cx="930" cy="210" r="230" fill="url(#glow)"/>
+  <rect x="0" y="0" width="1200" height="420" fill="none" stroke="#30363d" stroke-width="2"/>
+
+  <!-- left: wordmark -->
+  <g class="f">
+    <text x="64" y="132" font-size="76" font-weight="800" fill="url(#ink)" letter-spacing="-2">IBN5100</text>
+    <text x="66" y="180" font-size="24" font-weight="600" fill="#e6edf3">Agent skills for Claude Code</text>
+    <text x="66" y="222" font-size="18" fill="#8b949e">Run a control room over many parallel agent sessions —</text>
+    <text x="66" y="248" font-size="18" fill="#8b949e">one shared backlog, one owner for deploy and writes.</text>
+
+    <!-- pattern pills -->
+    <g transform="translate(66,286)">
+      <g>
+        <rect x="0" y="0" width="62" height="28" rx="14" fill="#132b45" stroke="#1f6feb"/>
+        <text x="31" y="19" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="middle" class="m">star</text>
+      </g>
+      <g transform="translate(70,0)">
+        <rect x="0" y="0" width="74" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
+        <text x="37" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">swarm</text>
+      </g>
+      <g transform="translate(152,0)">
+        <rect x="0" y="0" width="86" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
+        <text x="43" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">pipeline</text>
+      </g>
+      <g transform="translate(246,0)">
+        <rect x="0" y="0" width="62" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
+        <text x="31" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">pair</text>
+      </g>
+      <g transform="translate(316,0)">
+        <rect x="0" y="0" width="72" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
+        <text x="36" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">tiered</text>
+      </g>
+      <g transform="translate(396,0)">
+        <rect x="0" y="0" width="76" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
+        <text x="38" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">custom</text>
+      </g>
+    </g>
+
+    <text x="66" y="352" font-size="14" fill="#6e7681">It asks which pattern and where the work list lives. It assumes neither.</text>
+  </g>
+
+  <!-- right: star topology -->
+  <g>
+    <g stroke="#1f6feb" stroke-width="2" stroke-opacity="0.55">
+      <line x1="930" y1="210" x2="1065" y2="210"/>
+      <line x1="930" y1="210" x2="997" y2="327"/>
+      <line x1="930" y1="210" x2="863" y2="327"/>
+      <line x1="930" y1="210" x2="795" y2="210"/>
+      <line x1="930" y1="210" x2="863" y2="93"/>
+      <line x1="930" y1="210" x2="997" y2="93"/>
+    </g>
+
+    <g class="m" font-size="12" fill="#8b949e" text-anchor="middle">
+      <g>
+        <rect x="1035" y="194" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+        <text x="1065" y="214">room</text>
+      </g>
+      <g>
+        <rect x="967" y="311" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+        <text x="997" y="331">room</text>
+      </g>
+      <g>
+        <rect x="833" y="311" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+        <text x="863" y="331">room</text>
+      </g>
+      <g>
+        <rect x="765" y="194" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+        <text x="795" y="214">room</text>
+      </g>
+      <g>
+        <rect x="833" y="77" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+        <text x="863" y="97">room</text>
+      </g>
+      <g>
+        <rect x="967" y="77" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+        <text x="997" y="97">room</text>
+      </g>
+    </g>
+
+    <rect x="872" y="186" width="116" height="48" rx="12" fill="#0f2540" stroke="#58a6ff" stroke-width="2"/>
+    <text x="930" y="216" class="m" font-size="15" font-weight="700" fill="#79c0ff" text-anchor="middle">CONTROL</text>
+
+    <text x="930" y="392" class="f" font-size="13" fill="#6e7681" text-anchor="middle">rooms never message each other — routing is the job</text>
+  </g>
+</svg>

@@ -1,72 +1,143 @@
-# IBN5100
+<div align="center">
 
-Agent skills for Claude Code, extracted from real multi-session work on a live enterprise codebase.
+# 🛰 IBN5100
 
-## Skills
+**Run a control room over many parallel agent sessions — one shared backlog, one owner for deploy and writes.**
 
-### [`control-agent`](skills/control-agent/)
+![IBN5100](assets/hero.svg)
 
-Run a **control room** that coordinates many parallel agent sessions working a shared backlog — owning deploy, tracker writes, cross-room routing, and the decisions that block others, while child rooms do investigation and code.
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-2563eb)](https://code.claude.com/docs/en/plugins)
+![License](https://img.shields.io/github/license/hacka0wi/IBN5100)
+![Skill](https://img.shields.io/badge/skill-control--agent-blue)
 
-Load it when you are the control room, or when you are a child room and want the reporting contract and the verification rules.
+</div>
 
-It **asks before it assumes** — which coordination pattern to run, and where the work list lives. No topology, room count, or tracker is baked in.
+Ten agent sessions on one backlog is not ten times one session. They measure the same system
+at different moments, contradict each other with equal confidence, deploy over each other, and
+answer the question you *asked* rather than the one you *meant*. **`control-agent`** is the
+skill for the room that sits above them.
+
+It gives you one room that owns **deploy**, **work-list writes**, **routing**, and **the decisions
+that block others** — and a contract that makes the other rooms push back when that room is wrong.
+
+## Why it's different
+
+Most "orchestrator" prompts hand you a topology and a task splitter. This one starts by
+**refusing to assume** and ends by **refusing to trust**:
+
+- **It asks before it opens a room** — which coordination pattern, and where the work list lives.
+  No tracker, no topology, and no room count is baked in. It recommends one and says why.
+- **It sizes to the work, not to your number.** Ask for five rooms with three areas of work and
+  it says so — an idle room still costs a brief, a sweep, and your attention.
+- **It expects to be wrong.** Rule 6 of the room contract tells every child room to *refuse* an
+  instruction that checking proves wrong. The control room has the widest view and the thinnest
+  context, so its instructions are exactly the ones worth checking.
+- **Nothing is "done" because a build was green.** Deploy, measurement, and data-change rules all
+  assume the happy-path signal is lying until a marker inside the running artifact says otherwise.
+
+## The six patterns
+
+<div align="center">
+
+![Coordination patterns](assets/patterns.svg)
+
+<sub>Chosen at Step 0 — never assumed. Two questions settle it almost always: <i>is the work list known up front,</i> and <i>do items pass through ordered stages?</i></sub>
+
+</div>
+
+## Step 0 — it asks you two things
+
+**Which pattern?** It offers a recommendation with a reason, rather than making you design one.
+When unsure, it starts with **star**, which converts into any other shape without rework.
+
+**Where does the work list live — and can I write to it?** A Markdown file, a spreadsheet,
+Plane / Jira / Linear / GitHub Issues, a chat thread, or nothing yet. Plus read-only vs read-write,
+and **who signs in** if a login is needed. Whatever the tool, the control room is the only writer.
+
+> 🔴 It never types credentials into a login form — no matter where the password came from —
+> and it says so up front so nobody plans around it.
+
+## The contract every room gets
 
 ```
-skills/control-agent/
-├── SKILL.md                            the control room's job, and the ways it fails
-├── references/
-│   ├── patterns.md                     star · swarm · pipeline · pair · tiered · custom
-│   ├── tracker-setup.md                any work list — file, sheet, hosted tracker — + access & login
-│   ├── session-protocol.md             message shapes · sync points · broadcasts · escalation
-│   ├── verification-traps.md           13 traps that each produced a wrong conclusion
-│   ├── deploy-verification.md          why a green build proves nothing
-│   ├── performance-method.md           start at the screen, not the query
-│   ├── data-change-rules.md            changing shared data without making it worse
-│   └── room-brief-template.md          the brief every room reads first
-└── templates/
-    └── BOARD.md                        ownership · deploy log · decisions · corrections
+1. Never deploy. Send: repo + branch + pushed commit + job + ticket id
+2. Never write the work list. Send evidence; the control room writes
+3. Never message another room. Send to control; control routes
+4. Report in rounds. Partial beats complete — send what you have
+5. If you cannot verify a claim, say so. Never fill the gap with a guess
+6. If checking shows my instruction is wrong, do not follow it — tell me
 ```
 
-### Step 0: it asks you two things
+Six intents keep the traffic legible — `done` · `blocked` · `needs deploy` · `needs decision` ·
+`challenge` · `fyi`. One intent per message; a message carrying three gets one answered.
 
-**Which pattern?** — `star` (independent areas, the default) · `swarm` (one known list, homogeneous items) · `pipeline` (ordered stages) · `pair` (worker + independent verifier) · `tiered` (10+ rooms) · `custom`. It recommends one and says why; it sizes to the actual work rather than to a room count you named.
+**`challenge`** is the one that pays. Control's answer to it is never *"do it anyway"* — it is
+accept, or produce the evidence that distinguishes.
 
-**Where is the work list?** — a Markdown file, a spreadsheet, Plane / Jira / Linear / GitHub Issues, a chat thread, or nothing yet. Plus: read-only or read-write, and who signs in if a login is needed. Whatever the tool, the control room is the only writer.
+## What it protects you from
 
----
+| The comfortable belief | What the skill makes you check |
+|---|---|
+| *The build was green, so the fix is live* | Four independent failures give the identical "it didn't work" symptom and all report SUCCESS. Grep a marker inside the artifact actually being served |
+| *I found something that explains it* | Evidence that fits both hypotheses proves neither. Name the competing explanation and ask what the evidence would look like if **it** were true |
+| *The query is slow, so tune the query* | Start at the screen. The cost is often a request fired twice per load, or a response time with no relationship to what the screen asked for |
+| *Two rooms disagree, so pick the credible one* | Send each the other's number and method. Disagreeing numbers are usually both right — on different scopes, or after someone changed the state |
+| *I'll fix the data* | Stamp every write, guard on an exact count, and check who created the rows you are calling survivors |
 
-## Why it is shaped this way
-
-Coordinating parallel agent sessions fails in a small number of repeatable ways. Each reference file in the skill exists because one of them is expensive and none of them announce themselves.
-
-**A green build proves a build ran — nothing more.** Four independent failures produce the identical "the fix didn't work" symptom, and the pipeline reports SUCCESS for all four: the job ignored the branch parameter, the version tag was reused, the image was built but never deployed, or the server never restarted. The only check that answers all of them is grepping a marker inside the artifact actually being served.
-
-**Evidence that fits both hypotheses proves neither.** The most expensive mistake in the set, and the easiest to make under time pressure: you find something that explains the current state and stop, without asking what the evidence would look like if the competing explanation were true. If the answer is "the same," nothing has been tested.
-
-**Performance work starts at the screen, not the query.** Query measurements can be flawless and answer nothing, because the query was already shaped correctly and the cost sits where the database cannot see it — a request fired twice per load, a dropdown re-fetched per row, a response time with no relationship to what the screen asked for. Different screens need different fixes, and "make the query faster" is rarely one of them.
-
-**Rooms must be allowed to refuse the control room.** The control room has the broadest view and the least context about any single area, so its instructions are exactly the ones that need checking: a "fix" to a column deliberately holding something else, a fill-in rule that fabricates rows, a call to an API that does not exist on that code path, a change to a component that is not on the screen at all. A room that checks and pushes back is the highest-value rule in the skill.
-
----
+Thirteen numbered traps, each one a wrong conclusion someone reached with sound reasoning.
 
 ## Install
 
-```bash
-git clone https://github.com/hacka0wi/IBN5100.git
-cp -r IBN5100/skills/control-agent ~/.claude/skills/
+**As a plugin** (recommended):
+
+```
+/plugin marketplace add https://github.com/hacka0wi/IBN5100
+/plugin install control-agent@ibn5100
 ```
 
-Or per project, into `.claude/skills/`.
+**Or just copy the skill:**
 
-Then invoke by name (`/control-agent`), or let it trigger on phrases like "control agent", "coordinate the rooms", "split into sessions".
+```bash
+git clone https://github.com/hacka0wi/IBN5100.git
+cp -r IBN5100/plugins/control-agent/skills/control-agent ~/.claude/skills/
+```
 
-## Adapting it
+Then invoke it with `/control-agent`, or let it trigger on phrases like *"control agent"*,
+*"coordinate the rooms"*, *"split into sessions"*, *"open N sessions"*.
 
-The skill is deliberately tool-agnostic — no specific CI system, tracker, database, or framework is required. Topology and tracker are chosen at Step 0, not assumed. What is fixed is the *contract*: one owner for deploy and work-list writes, findings routed through a single point so contradictions surface, evidence before closing, and rooms empowered to push back.
+**Load it in the child rooms too** — they get the reporting contract, the traps, and the
+deploy rules without you having to restate them in every brief.
 
-Replace the placeholders in `references/room-brief-template.md` and `templates/BOARD.md` with your environment, keep the traps, and add your own as you find them. The traps section is meant to grow.
+## What's inside
 
-## License
+```
+.claude-plugin/marketplace.json          # marketplace manifest
+plugins/control-agent/
+  .claude-plugin/plugin.json             # plugin manifest
+  skills/control-agent/
+    SKILL.md                             # the control room's job, and the ways it fails
+    references/
+      patterns.md                        # star · swarm · pipeline · pair · tiered · custom
+      tracker-setup.md                   # any work list — file, sheet, hosted tracker — + access & login
+      session-protocol.md                # message shapes · sync points · broadcasts · escalation
+      verification-traps.md              # 13 traps that each produced a wrong conclusion
+      deploy-verification.md             # why a green build proves nothing
+      performance-method.md              # start at the screen, not the query
+      data-change-rules.md               # changing shared data without making it worse
+      room-brief-template.md             # the brief every room reads first
+    templates/
+      BOARD.md                           # ownership · deploy log · decisions · corrections
+```
 
-Apache 2.0
+## Notes
+
+- **Tool-agnostic on purpose.** No specific CI system, tracker, database, or framework is required.
+  What is fixed is the *contract*: one owner for deploy and work-list writes, findings routed
+  through a single point so contradictions surface, evidence before closing, rooms free to refuse.
+- **Meant to grow.** Replace the placeholders in `room-brief-template.md` and `templates/BOARD.md`
+  with your environment, keep the traps, and add your own as you hit them.
+- **The one failure mode to watch for is yours.** When a human repeats an instruction, the skill's
+  first assumption is that *you mistranslated it* — not that they explained it badly.
+
+---
+<div align="center"><sub>Built with Claude Code · Apache 2.0 licensed</sub></div>

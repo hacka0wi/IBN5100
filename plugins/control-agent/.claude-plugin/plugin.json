@@ -1,0 +1,20 @@
+{
+  "name": "control-agent",
+  "version": "1.0.0",
+  "description": "Control Agent — run a control room over many parallel agent sessions on one shared backlog. Owns deploy, work-list writes, routing, and blocking decisions; asks which topology and which tracker before opening a single room. Includes the room contract, verification traps, deploy-verification rules, a screen-first performance method, and shared-data change rules.",
+  "author": {
+    "name": "hacka0wi",
+    "email": "hacka.rawi@gmail.com"
+  },
+  "keywords": [
+    "control-agent",
+    "orchestration",
+    "multi-agent",
+    "subagents",
+    "coordination",
+    "verification",
+    "deploy",
+    "backlog"
+  ],
+  "license": "Apache-2.0"
+}

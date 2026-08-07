@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ibn5100",
+  "description": "IBN5100 — agent skills for Claude Code. Coordination, verification, and the failure modes of running many agent sessions at once.",
+  "owner": {
+    "name": "hacka0wi",
+    "email": "hacka.rawi@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "control-agent",
+      "description": "Run a control room that coordinates parallel agent sessions working one shared backlog — it owns deploy, work-list writes, cross-room routing, and the decisions that block others, while child rooms investigate and write code. Asks which coordination pattern to run (star, swarm, pipeline, pair, tiered, custom) and where the work list lives (Markdown, spreadsheet, Plane/Jira/Linear/GitHub Issues, anything) instead of assuming either. Ships the reporting contract, thirteen verification traps, deploy-verification rules, a screen-first performance method, and shared-data change rules.",
+      "source": "./plugins/control-agent",
+      "category": "workflow",
+      "author": {
+        "name": "hacka0wi",
+        "email": "hacka.rawi@gmail.com"
+      },
+      "license": "Apache-2.0"
+    }
+  ]
+}

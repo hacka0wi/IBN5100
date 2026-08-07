@@ -10,10 +10,14 @@ Run a **control room** that coordinates many parallel agent sessions working a s
 
 Load it when you are the control room, or when you are a child room and want the reporting contract and the verification rules.
 
+It **asks before it assumes** — which coordination pattern to run, and where the work list lives. No topology, room count, or tracker is baked in.
+
 ```
 skills/control-agent/
 ├── SKILL.md                            the control room's job, and the ways it fails
 ├── references/
+│   ├── patterns.md                     star · swarm · pipeline · pair · tiered · custom
+│   ├── tracker-setup.md                any work list — file, sheet, hosted tracker — + access & login
 │   ├── session-protocol.md             message shapes · sync points · broadcasts · escalation
 │   ├── verification-traps.md           13 traps that each produced a wrong conclusion
 │   ├── deploy-verification.md          why a green build proves nothing
@@ -23,6 +27,12 @@ skills/control-agent/
 └── templates/
     └── BOARD.md                        ownership · deploy log · decisions · corrections
 ```
+
+### Step 0: it asks you two things
+
+**Which pattern?** — `star` (independent areas, the default) · `swarm` (one known list, homogeneous items) · `pipeline` (ordered stages) · `pair` (worker + independent verifier) · `tiered` (10+ rooms) · `custom`. It recommends one and says why; it sizes to the actual work rather than to a room count you named.
+
+**Where is the work list?** — a Markdown file, a spreadsheet, Plane / Jira / Linear / GitHub Issues, a chat thread, or nothing yet. Plus: read-only or read-write, and who signs in if a login is needed. Whatever the tool, the control room is the only writer.
 
 ---
 
@@ -55,7 +65,7 @@ Then invoke by name (`/control-agent`), or let it trigger on phrases like "contr
 
 ## Adapting it
 
-The skill is deliberately tool-agnostic — it names no specific CI system, tracker, database, or framework. What is fixed is the *shape*: star routing through one control room, one owner per area, evidence before closing, and rooms empowered to push back.
+The skill is deliberately tool-agnostic — no specific CI system, tracker, database, or framework is required. Topology and tracker are chosen at Step 0, not assumed. What is fixed is the *contract*: one owner for deploy and work-list writes, findings routed through a single point so contradictions surface, evidence before closing, and rooms empowered to push back.
 
 Replace the placeholders in `references/room-brief-template.md` and `templates/BOARD.md` with your environment, keep the traps, and add your own as you find them. The traps section is meant to grow.
 

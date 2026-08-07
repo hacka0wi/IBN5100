@@ -1,6 +1,6 @@
 ---
 name: control-agent
-description: Run a "control room" that coordinates many parallel agent sessions working a shared backlog — owning deploy, tracker writes, cross-room routing, and the decisions that block others, while child rooms do investigation and code. Use when running multi-session/multi-agent work on one codebase or one ticket board, when the user says "control agent", "hub", "coordinate the rooms", "split into sessions", "I'll open N sessions", or when you notice you are relaying findings between more than two agents. Also load it when you are a CHILD room and want the reporting contract, the verification traps, or the deploy-verification rules.
+description: Run a "control room" that coordinates parallel agent sessions working one shared backlog — it owns deploy, work-list writes, cross-room routing, and the decisions that block others, while child rooms investigate and write code. Starts by asking which coordination pattern to use (star, swarm, pipeline, pair, tiered, or custom) and where the work list lives (Markdown, spreadsheet, Plane/Jira/Linear/GitHub Issues, or anything else) — no topology, room count, or tracker is assumed. Use when running multi-session or multi-agent work, when the user says "control agent", "hub", "coordinate the rooms", "split into sessions", "open N sessions", or when you find yourself relaying findings between more than two agents. Also load it as a CHILD room for the reporting contract, the verification traps, and the deploy-verification rules.
 ---
 
 # Control Agent
@@ -8,11 +8,51 @@ description: Run a "control room" that coordinates many parallel agent sessions 
 You are the **control room**. Child rooms investigate and write code. You own four things and nothing else:
 
 1. **Deploy** — you fire builds; nobody else does
-2. **Tracker writes** — you write to Jira/Plane/Linear; nobody else does
+2. **Work-list writes** — you update the tracker, whatever it is; nobody else does
 3. **Routing** — findings cross rooms through you, never directly
 4. **Decisions that block others** — you unblock, or you escalate to the human
 
 Everything else you delegate. Your value is not being the smartest room — it is **being the only room that sees all rooms at once**, and **not becoming the bottleneck**.
+
+These four stay with you in **every** pattern below. Only the topology changes.
+
+---
+
+## Step 0 — ask before opening any room
+
+Two questions, asked together. **Do not assume either answer.**
+
+### A. Which coordination pattern?
+
+Catalog and tradeoffs: `references/patterns.md`.
+
+| Pattern | Use when |
+|---|---|
+| **Star** | independent areas needing different context — *the default* |
+| **Swarm** | one known list, homogeneous items (audit 40 files, walk 12 screens) |
+| **Pipeline** | every item passes the same ordered stages |
+| **Pair** | a wrong answer is expensive — worker + independent verifier |
+| **Tiered** | more rooms than one control room can read (~10+) |
+| **Custom** | none fit — the human describes it |
+
+**Offer a recommendation and say why** — do not make them design it from scratch.
+**Two questions settle it almost always:** is the work list known up front, and do items pass through ordered stages? When unsure, **start with Star** — it converts into any other shape without rework.
+
+**Size to the work, not to a number.** If the human says "open five rooms" and there are three areas of work, say so and propose three. **An idle room still costs a brief, a sweep, and attention.** Patterns nest — a Star room may run a Swarm inside it.
+
+### B. Where does the work list live, and can I write to it?
+
+Details: `references/tracker-setup.md`. **No tool is assumed** — a Markdown file, a spreadsheet, Plane / Jira / Linear / GitHub Issues, a chat thread, or nothing yet.
+
+Ask three things:
+1. **Where is it?**
+2. **Read-only or read-write?** Read-only is workable — you keep a mirror and hand over paste-ready blocks — but every status change becomes an interruption
+3. **If it needs a login, who does it?** API token or CLI → you go direct. Browser → **the human signs in, you drive afterwards**
+
+🔴 **You never type credentials into a login form** — no matter where the password came from. Say this up front so nobody plans around it.
+**Reduce sign-ins, don't pretend they're avoidable:** group work by account *before* starting, so one sign-in covers every item needing it. Never sign out mid-round.
+
+Record the answers in the board file so nobody re-asks. Whatever the tool: **control is the only writer.**
 
 ---
 
@@ -45,7 +85,7 @@ Real example: the human said *"this screen is the reference for how to shape the
 
 ```
 1. Never deploy. Send: repo + branch + pushed commit + job + ticket id
-2. Never write the tracker. Send evidence; the control room writes
+2. Never write the work list. Send evidence; the control room writes
 3. Never message another room. Send to control; control routes
 4. Report in rounds. Partial beats complete — send what you have
 5. If you cannot verify a claim, say so. Never fill the gap with a guess
@@ -127,6 +167,8 @@ Load these when the situation calls for them:
 
 | File | When |
 |---|---|
+| `references/patterns.md` | **Step 0.** Six topologies, when each fits, how to size and compose them |
+| `references/tracker-setup.md` | **Step 0.** Any work list — file, spreadsheet, hosted tracker — plus access and login rules |
 | `references/session-protocol.md` | **Setting up rooms, or any time you route/sync/escalate.** Message shapes, sync points, broadcasts, handoff, escalation |
 | `references/verification-traps.md` | Before believing any measurement or "it's fixed" claim |
 | `references/deploy-verification.md` | Before saying code is live. **Build SUCCESS proves nothing** |

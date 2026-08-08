@@ -1,111 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="IBN5100 — agent skills for Claude Code. A control room coordinating parallel agent sessions.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-label="IBN5100 — a control room for many agent sessions on one backlog. The control room owns deploy, tracker writes, routing and unblocking. Rooms investigate and are required to refuse a wrong instruction. Nothing is finished until the screen shows the complete data and is not slow.">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="55%" stop-color="#111823"/>
-      <stop offset="100%" stop-color="#0b1a2b"/>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#fbfaf7"/>
+      <stop offset="100%" stop-color="#f2f1ec"/>
     </linearGradient>
-    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#e6edf3"/>
-      <stop offset="100%" stop-color="#9fd0ff"/>
+    <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#43617f"/>
+      <stop offset="100%" stop-color="#35506b"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#233043" stroke-width="1" stroke-opacity="0.5"/>
-    </pattern>
+    <linearGradient id="verdict" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e9f1ea"/>
+      <stop offset="100%" stop-color="#eef4ee"/>
+    </linearGradient>
+    <filter id="lift" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#2c4257" flood-opacity="0.16"/>
+    </filter>
+    <filter id="lift2" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#2c4257" flood-opacity="0.07"/>
+    </filter>
     <style>
-      .f  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-      .m  { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+      .s{font-family:Inter,"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+      .mark{font-size:58px;font-weight:700;fill:#22303e;letter-spacing:-2.8px}
+      .tag{font-size:17px;font-weight:400;fill:#7c8894;letter-spacing:-0.25px}
+      .eye{font-size:10px;font-weight:600;letter-spacing:2.8px}
+      .hubTitle{font-size:11.5px;font-weight:600;fill:#c3d6e6;letter-spacing:2.4px}
+      .hubOwns{font-size:15px;font-weight:600;fill:#ffffff;letter-spacing:-0.3px}
+      .hubSub{font-size:11.5px;font-weight:400;fill:#93b0c8;letter-spacing:-0.1px}
+      .room{font-size:13.5px;font-weight:500;fill:#4d5b69;letter-spacing:-0.2px}
+      .roomSub{font-size:12px;font-weight:400;fill:#9aa5b0;letter-spacing:-0.1px}
+      .whisper{font-size:11.5px;font-weight:400;fill:#aeb7c0}
+      .refuse{font-size:14px;font-weight:500;fill:#a9673c;letter-spacing:-0.25px}
+      .refuseSub{font-size:12px;font-weight:400;fill:#a5aeb7;letter-spacing:-0.1px}
+      .verdict{font-size:21px;font-weight:600;fill:#2b5f45;letter-spacing:-0.6px}
+      .verdictSub{font-size:12.5px;font-weight:400;fill:#7ea08d;letter-spacing:-0.1px}
+      .reject{font-size:12.5px;font-weight:400;fill:#a9b2bb;letter-spacing:-0.1px}
+      .foot{font-size:12px;font-weight:400;fill:#9ba5af;letter-spacing:-0.1px}
+      .footHi{font-weight:600;fill:#5e6c79}
     </style>
   </defs>
 
-  <rect width="1200" height="420" fill="url(#bg)"/>
-  <rect width="1200" height="420" fill="url(#grid)"/>
-  <circle cx="930" cy="210" r="230" fill="url(#glow)"/>
-  <rect x="0" y="0" width="1200" height="420" fill="none" stroke="#30363d" stroke-width="2"/>
+  <rect width="1200" height="460" fill="url(#paper)"/>
 
-  <!-- left: wordmark -->
-  <g class="f">
-    <text x="64" y="132" font-size="76" font-weight="800" fill="url(#ink)" letter-spacing="-2">IBN5100</text>
-    <text x="66" y="180" font-size="24" font-weight="600" fill="#e6edf3">Agent skills for Claude Code</text>
-    <text x="66" y="222" font-size="18" fill="#8b949e">Run a control room over many parallel agent sessions —</text>
-    <text x="66" y="248" font-size="18" fill="#8b949e">one shared backlog, one owner for deploy and writes.</text>
+  <!-- ── masthead ───────────────────────────────────────── -->
+  <text x="72" y="88" class="s mark">IBN5100</text>
+  <text x="72" y="118" class="s tag">A control room for many agent sessions on one backlog</text>
 
-    <!-- pattern pills -->
-    <g transform="translate(66,286)">
-      <g>
-        <rect x="0" y="0" width="62" height="28" rx="14" fill="#132b45" stroke="#1f6feb"/>
-        <text x="31" y="19" font-size="13" font-weight="600" fill="#79c0ff" text-anchor="middle" class="m">star</text>
-      </g>
-      <g transform="translate(70,0)">
-        <rect x="0" y="0" width="74" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
-        <text x="37" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">swarm</text>
-      </g>
-      <g transform="translate(152,0)">
-        <rect x="0" y="0" width="86" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
-        <text x="43" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">pipeline</text>
-      </g>
-      <g transform="translate(246,0)">
-        <rect x="0" y="0" width="62" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
-        <text x="31" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">pair</text>
-      </g>
-      <g transform="translate(316,0)">
-        <rect x="0" y="0" width="72" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
-        <text x="36" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">tiered</text>
-      </g>
-      <g transform="translate(396,0)">
-        <rect x="0" y="0" width="76" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
-        <text x="38" y="19" font-size="13" fill="#8b949e" text-anchor="middle" class="m">custom</text>
-      </g>
-    </g>
+  <!-- ── the flow, read left to right ───────────────────── -->
 
-    <text x="66" y="352" font-size="14" fill="#6e7681">It asks which pattern and where the work list lives. It assumes neither.</text>
+  <!-- connectors, hairline -->
+  <g stroke="#b4c4d2" stroke-width="1" fill="none">
+    <path d="M320 214 C356 214 356 190 392 190"/>
+    <path d="M320 230 C356 230 356 234 392 234"/>
+    <path d="M320 246 C356 246 356 278 392 278"/>
+  </g>
+  <g stroke="#8ea9c0" stroke-width="1.1" fill="none">
+    <path d="M540 234 C592 234 596 234 640 234"/>
+  </g>
+  <path d="M640 234 l-9 -4.5 l0 9 z" fill="#8ea9c0"/>
+
+  <!-- hub: the one dark mass — the focal point -->
+  <rect x="72" y="176" width="248" height="112" rx="12" fill="url(#hub)" filter="url(#lift)"/>
+  <text x="96" y="207" class="s hubTitle">CONTROL ROOM</text>
+  <text x="96" y="235" class="s hubOwns">deploy · tracker writes</text>
+  <text x="96" y="257" class="s hubOwns">routing · unblocking</text>
+  <text x="96" y="276" class="s hubSub">the only room that sees every room</text>
+
+  <!-- rooms -->
+  <rect x="392" y="174" width="148" height="32" rx="7" fill="#ffffff" filter="url(#lift2)"/>
+  <text x="466" y="195" text-anchor="middle" class="s room">room</text>
+  <rect x="392" y="218" width="148" height="32" rx="7" fill="#ffffff" filter="url(#lift2)"/>
+  <text x="466" y="239" text-anchor="middle" class="s room">room</text>
+  <rect x="392" y="262" width="148" height="32" rx="7" fill="#ffffff" filter="url(#lift2)"/>
+  <text x="466" y="283" text-anchor="middle" class="s room">room</text>
+  <text x="392" y="316" class="s roomSub">investigate · write code · never deploy</text>
+
+  <!-- rooms don't talk to each other -->
+  <g stroke="#d2dae2" stroke-width="1" fill="none" stroke-dasharray="2 5">
+    <path d="M556 190 C578 190 578 234 556 234"/>
+    <path d="M556 234 C578 234 578 278 556 278"/>
   </g>
 
-  <!-- right: star topology -->
-  <g>
-    <g stroke="#1f6feb" stroke-width="2" stroke-opacity="0.55">
-      <line x1="930" y1="210" x2="1065" y2="210"/>
-      <line x1="930" y1="210" x2="997" y2="327"/>
-      <line x1="930" y1="210" x2="863" y2="327"/>
-      <line x1="930" y1="210" x2="795" y2="210"/>
-      <line x1="930" y1="210" x2="863" y2="93"/>
-      <line x1="930" y1="210" x2="997" y2="93"/>
-    </g>
+  <!-- ── the verdict: the largest quiet block ───────────── -->
+  <rect x="640" y="168" width="452" height="128" rx="12" fill="url(#verdict)"/>
+  <rect x="640" y="168" width="3.5" height="128" rx="1.75" fill="#7fae94"/>
+  <text x="672" y="200" class="s eye" fill="#8aa898">DONE MEANS</text>
+  <text x="672" y="234" class="s verdict">A user opens the screen</text>
+  <text x="672" y="260" class="s verdict">and sees all the data, fast</text>
+  <text x="672" y="282" class="s verdictSub">no account to open it with? the ticket stays open</text>
 
-    <g class="m" font-size="12" fill="#8b949e" text-anchor="middle">
-      <g>
-        <rect x="1035" y="194" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
-        <text x="1065" y="214">room</text>
-      </g>
-      <g>
-        <rect x="967" y="311" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
-        <text x="997" y="331">room</text>
-      </g>
-      <g>
-        <rect x="833" y="311" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
-        <text x="863" y="331">room</text>
-      </g>
-      <g>
-        <rect x="765" y="194" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
-        <text x="795" y="214">room</text>
-      </g>
-      <g>
-        <rect x="833" y="77" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
-        <text x="863" y="97">room</text>
-      </g>
-      <g>
-        <rect x="967" y="77" width="60" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
-        <text x="997" y="97">room</text>
-      </g>
-    </g>
-
-    <rect x="872" y="186" width="116" height="48" rx="12" fill="#0f2540" stroke="#58a6ff" stroke-width="2"/>
-    <text x="930" y="216" class="m" font-size="15" font-weight="700" fill="#79c0ff" text-anchor="middle">CONTROL</text>
-
-    <text x="930" y="392" class="f" font-size="13" fill="#6e7681" text-anchor="middle">rooms never message each other — routing is the job</text>
+  <!-- rejected signals, quiet, below -->
+  <text x="640" y="330" class="s eye" fill="#b0b9c2">NOT PROOF</text>
+  <g class="s reject">
+    <text x="640" y="352">build is green</text>
+    <text x="740" y="352">endpoint 200</text>
+    <text x="838" y="352">marker in artifact</text>
+    <text x="962" y="352">row count right</text>
+    <text x="1064" y="352">N× faster</text>
   </g>
+  <g stroke="#ccd4dc" stroke-width="1">
+    <line x1="640" y1="348" x2="722" y2="348"/><line x1="740" y1="348" x2="820" y2="348"/>
+    <line x1="838" y1="348" x2="944" y2="348"/><line x1="962" y1="348" x2="1046" y2="348"/>
+    <line x1="1064" y1="348" x2="1128" y2="348"/>
+  </g>
+  <text x="640" y="372" class="s whisper">every one of these is true on a broken screen too</text>
+
+  <!-- ── the pushback, curving back to the hub ──────────── -->
+  <path d="M392 348 C300 348 232 330 196 300" stroke="#cf9a70" stroke-width="1.4" fill="none"/>
+  <circle cx="196" cy="300" r="3.2" fill="#cf9a70"/>
+  <text x="72" y="352" class="s refuse">“your instruction is wrong — here’s why”</text>
+  <text x="72" y="372" class="s refuseSub">rooms are required to push back. this is the rule that pays.</text>
+
+  <!-- ── footer ─────────────────────────────────────────── -->
+  <rect x="72" y="406" width="1020" height="1" fill="#e3e2dd"/>
+  <text x="72" y="430" class="s foot">Step 0 asks three things — <tspan class="footHi">which coordination pattern</tspan> · <tspan class="footHi">where the work list lives</tspan> · <tspan class="footHi">how often to sweep</tspan></text>
+  <text x="72" y="448" class="s foot">Never types a password into a login form.</text>
 </svg>

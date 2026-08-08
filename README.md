@@ -45,7 +45,7 @@ Most "orchestrator" prompts hand you a topology and a task splitter. This one st
 
 </div>
 
-## Step 0 — it asks you two things
+## Step 0 — it asks you three things
 
 **Which pattern?** It offers a recommendation with a reason, rather than making you design one.
 When unsure, it starts with **star**, which converts into any other shape without rework.
@@ -53,6 +53,12 @@ When unsure, it starts with **star**, which converts into any other shape withou
 **Where does the work list live — and can I write to it?** A Markdown file, a spreadsheet,
 Plane / Jira / Linear / GitHub Issues, a chat thread, or nothing yet. Plus read-only vs read-write,
 and **who signs in** if a login is needed. Whatever the tool, the control room is the only writer.
+
+**How often should it sweep?** Its own failure mode is getting absorbed in one thread while three
+rooms sit finished and idle. A timer fixes that: every N minutes it re-reads the board, hands out
+unassigned work, fires builds for anything pushed, writes up anything verified, and batches new
+questions. It proposes an interval and says why — **5 minutes** in the range where idle rooms stop
+being noticeable — and pushes back on one that is too short to be worth the round trip.
 
 > 🔴 It never types credentials into a login form — no matter where the password came from —
 > and it says so up front so nobody plans around it.

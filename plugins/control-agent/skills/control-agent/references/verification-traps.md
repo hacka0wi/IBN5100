@@ -135,7 +135,109 @@ Classic form: a null-key crash is fixed. The screen then renders rows whose iden
 
 ---
 
-## 13. Measure the right thing before deciding what to fix
+## 13. One screen fires several requests — you measured one of them
+
+A screen is not an endpoint. Open it once and it may call four.
+
+Classic form: a list endpoint is rewritten to remove a 1000-element `IN` clause. A/B measured, correctness measured, both scopes measured — everything passes. The screen still fails, because the *dashboard* endpoint on the same screen still builds the same oversized `IN` and dies before the list is ever requested.
+
+This is not "measure both branches." Both branches of *one* call were measured. The miss is that the screen issues **several independent calls** and only one was touched.
+
+⇒ **Before claiming a screen is fixed, list every request it fires and account for each one.** Read them off the network panel or the component, not from memory.
+
+⇒ **The fix's own test must open the screen, not call the endpoint.**
+
+---
+
+## 14. A control that measures a different layer than your claim
+
+Controls stop being useful the moment they check something adjacent to the thing you will report.
+
+Classic form: a scanner extracts method names and returns garbage for every one. Its control — "did the scan read 23 files?" — passes. The control proved the tool could *open files*; the claim was about *parsing them*. Nothing tested the claim.
+
+⇒ **State the claim, then design the control to fail if the claim is wrong.** "Did it run" is not a control for "did it produce the right answer."
+
+**The strong form:** include an item whose answer you already know, and require the run to reproduce it. A scan for "guard checks A but assigns B" is only trustworthy once it also finds the many places that correctly check A and assign A.
+
+---
+
+## 15. A real bug found on the way is not necessarily *the* bug
+
+The most convincing wrong turn there is, because the thing you found is genuinely broken.
+
+Classic form: a screen is empty. Digging turns up a join against a column that is deliberately null for one class of rows — a real defect, provable, worth its own ticket. It replaces the original diagnosis. Later it turns out the screen's own filter matches **zero rows for every stage it queries**, so the join never ran at all. The original diagnosis had been right.
+
+⇒ **Before a new finding replaces an old conclusion, connect it back to the symptom.** Show the path from this defect to *this* screen being empty. If you cannot draw that line, you have two separate facts, not an explanation.
+
+⇒ False findings we already distrust. **A true finding that is not the cause is the one that fools people** — it survives scrutiny and still points the fix at the wrong place.
+
+---
+
+## 16. Errors you see every run stop being read as errors
+
+A failure that is intermittent gets investigated. A failure that is constant becomes scenery.
+
+Classic form: a compile step reports the same two errors on every run for hours. They get treated as a property of the repository, get written up as a defect, and get a ticket. They were caused by an override in the runner's own command, pinning a language level the project does not use. Self-inflicted, printed in the command every single time.
+
+⇒ **Before reporting a persistent error as a property of the system, prove it is not a property of your invocation.** Print the tool version and the version the project declares, side by side, every run. If they differ, every error you see is yours until shown otherwise.
+
+⇒ **"It has always done that" is the sentence to stop on**, not the one to move past.
+
+---
+
+## 17. Testing at a layer the system does not use
+
+A reachability check is only as good as its resemblance to real traffic.
+
+Classic form: a git host is declared down because a TCP probe to the SSH port fails. The remotes are HTTP. The host was serving fine; the probe tested a door nobody uses.
+
+⇒ **Probe with the command the system actually runs** — `git ls-remote`, a real request to a real path, the client's own health call. Not a port guess, not a ping.
+
+⇒ Same failure mode as counting a marker with a tool that cannot read the file: the negative result is about your instrument, not the system.
+
+---
+
+## 18. One warm-up run is not a warm-up rule
+
+Discarding the first run is a habit borrowed from cheaper queries.
+
+Classic form: six sequential calls. The first two return at the ceiling and time out; runs three through six settle at a fifth of that. Reporting after "one warm-up discarded" produces a conclusion the exact opposite of the truth.
+
+⇒ **Warm until two consecutive runs agree, then start counting.** The number of warm-up runs is a property of the workload, not a constant.
+
+⇒ And record the wall-clock time of every measurement. Scheduled jobs, other rooms, and cold caches all leave fingerprints you can only find afterwards if you wrote down when you measured.
+
+---
+
+## 19. Success that exceeds expectation deserves the same suspicion as failure
+
+Every checklist points at things that break. Almost none point at things that work *too well*.
+
+Classic form: an operator creates and deletes rows through an admin API with no credentials attached, gets `201` and `200`, and reads it as the request being well-formed. It was well-formed. It was also proof that the endpoint had no authentication at all — sitting unread for ninety minutes because the result was the one being hoped for.
+
+⇒ **When something works on the first try, and you expected friction, ask why it worked** before moving on.
+
+⇒ The reflex to build: *"this succeeded — what would have had to be true for it to fail?"*
+
+---
+
+## 20. Read the comments before judging the code wrong
+
+Three separate "obvious defects" in one session turned out to be deliberate, each with a comment saying so.
+
+- Empty allow-lists that a comment explains are empty on purpose, because tightening them would break a legitimate cross-scope view
+- A null passed where a computed value exists, with a comment stating the guard downstream pins a stage number that makes the real value return nothing
+- A middleware registration that is absent, with a comment reading "registered directly to avoid any middleware"
+
+None were oversights. Each hid a real problem — but a different one, with a different fix, and in every case the "obvious" fix would have broken something that currently works.
+
+⇒ **A comment explaining why something looks wrong changes the diagnosis from "sloppy" to "deliberate, and there is a reason underneath."** Find the reason before touching it.
+
+⇒ Conversely: **deliberate code with no explanation is the debt.** When you leave something surprising, leave the sentence too.
+
+---
+
+## 21. Measure the right thing before deciding what to fix
 
 - **Bytes read is not time.** A table can be 60% of all reads and 3% of the time
 - **Estimates are not actuals.** Use actual-row plans, not optimizer guesses
